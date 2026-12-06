@@ -18,13 +18,24 @@ jobs:
     - name: Checkout Source Code
       uses: actions/checkout@v4
     
-    - name: Set up JDK 21
-      uses: actions/setup-java@v4
+    - name: Set up JDK 25
+      uses: actions/setup-java@v5
       with:
-        java-version: '21'
+        java-version: '25'
         distribution: 'temurin'
         cache: maven
-        cache-dependency-path: source/pom.xml
 
-    - name: test
+    - name: Setup Docker
+      uses: docker/setup-docker-action@v5
+      
+    - name: Setup Docker Compose
+      uses: docker/setup-compose-action@v2
+
+    - name: Compile
+      run: mvn clean install
+      
+    - name: Test
+      run: mvn test
+
+    - name: System Test
       run: sh dry_run.sh
