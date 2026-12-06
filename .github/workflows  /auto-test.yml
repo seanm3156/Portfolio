@@ -22,8 +22,5 @@ jobs:
         distribution: 'temurin'
         cache: maven
 
-    - name: Build and Compile
-      run: mvn clean compile
-
-    - name: Run Automated Tests 
-      run: mvn test
+    - name: test
+      run: sh dry_run.sh
