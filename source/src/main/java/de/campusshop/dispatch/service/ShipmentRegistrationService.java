@@ -79,6 +79,7 @@ public class ShipmentRegistrationService {
                 count += 1;
                 Tariff tariffs = null;
                 if (tariff.isPresent()) {
+                    log.info("Tariff found");
                     charge = calculator.charge(tariff.get(), parcel.weightKg());
                     totalCharge = totalCharge.add(charge);
                     tariffs = tariff.get();
@@ -93,7 +94,7 @@ public class ShipmentRegistrationService {
                 shipments.put(item);
             } catch (Exception e) {
                 archive.remove(manifestKey);
-                throw new RuntimeException();
+                throw new RuntimeException(e);
             }
             return mapper.toRecord(item, ratedParcels);
         }

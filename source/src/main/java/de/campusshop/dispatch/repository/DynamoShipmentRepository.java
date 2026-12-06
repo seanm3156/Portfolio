@@ -27,7 +27,6 @@ import java.util.*;
  *   <li>{@code carrier-dispatch-index}: partition key {@code carrierId}, sort key {@code dispatchDate}.</li>
  * </ul>
  *
- * <p>implement the five methods — see CW2 spec §4.2 and Appendix D.
  */
 @Repository
 @Profile("!inmemory")
@@ -64,7 +63,7 @@ public class DynamoShipmentRepository implements ShipmentRepository {
             .key(Map.of("shipmentRef", AttributeValue.fromS(shipmentRef)))
             .consistentRead(true)
             .build());
-         if (response.hasItem()) {
+         if (response.hasItem() && !response.item().isEmpty()) {
              return Optional.of(mapper.fromItem(response.item()));
          } else {
              return Optional.empty();
