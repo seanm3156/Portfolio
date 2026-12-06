@@ -77,7 +77,7 @@ MVN=mvn
 # status != expected -> FAIL; expected status but a MUST_CONTAIN fragment
 # missing from the whitespace-stripped body -> WARN.
 request() {
-    LABEL="$1"; EXPECT="$2"; shift 2
+    LABEL="$1"; EXPECT="$2"; shift 2;
     MUST=()
     while [ "$1" != "--" ]; do MUST+=("$1"); shift; done
     shift
