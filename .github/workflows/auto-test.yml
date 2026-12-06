@@ -25,8 +25,17 @@ jobs:
         distribution: 'temurin'
         cache: maven
 
+    - name: Setup Docker
+      uses: docker/setup-docker-action@v5
+      
+    - name: Setup Docker Compose
+      uses: docker/setup-compose-action@v2
+
     - name: Compile
       run: mvn clean install
       
     - name: Test
       run: mvn test
+
+    - name: System Test
+      run: sh dry_run.sh
