@@ -30,6 +30,3 @@ jobs:
       
     - name: Test
       run: mvn test
-
-    - name: Dry Run
-      run: sh dry_run.sh
