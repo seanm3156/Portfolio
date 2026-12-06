@@ -78,7 +78,7 @@ MVN=mvn
 # missing from the whitespace-stripped body -> WARN.
 request() {
     LABEL="$1"; EXPECT="$2"; shift 2
-    MUST=();
+    MUST=()
     while [ "$1" != "--" ]; do MUST+=("$1"); shift; done
     shift
     RESPONSE=$(curl -s -w '\n%{http_code}' "$@" 2>/dev/null)
