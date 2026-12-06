@@ -14,7 +14,7 @@ import java.math.RoundingMode;
 @Component
 public class ChargeCalculator {
     public BigDecimal charge(Tariff tariff, BigDecimal weightKg) {
-        return ((tariff.baseFee().add(tariff.pricePerKg().multiply(weightKg))).multiply(
+        return ((tariff.base.add(tariff.pricePerKg().multiply(weightKg))).multiply(
                 BigDecimal.ONE.add(tariff.fuelSurchargeRate()))).setScale(2, RoundingMode.HALF_UP);
     }
 }
