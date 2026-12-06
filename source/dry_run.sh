@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
-# dry_run.sh — complete local dry run of the auto-marker's steps (spec Appendix C.1).
+# dry_run.sh — complete local dry run of the system.
 #
-# Runs, from your project root, the exact sequence the marker performs:
+# Runs, from your project root, the exact sequence:
 #   1. build the application and the image        (mvn, docker build)
 #   2. export the image as the submission tar     (docker save)
 #   3. simulate a clean daemon                    (docker rmi + docker load)
@@ -63,7 +63,7 @@ cleanup() {
 trap cleanup EXIT
 
 if [ ! -f pom.xml ] || [ ! -f Dockerfile ] || [ ! -f docker-compose.yml ]; then
-    fail "run this from your project root (pom.xml, Dockerfile and docker-compose.yml)"
+    fail "run this from project root (pom.xml, Dockerfile and docker-compose.yml)"
     exit 1
 fi
 if ! docker version >/dev/null 2>&1; then
@@ -116,7 +116,7 @@ fi
 ok "image $IMAGE built"
 
 # ------------------------------------------------- 2: export the image
-step 2 "docker save (the tar that goes into your submission zip)"
+step 2 "docker save"
 docker rm -f "$CONTAINER" >/dev/null 2>&1 || true
 if ! docker save "$IMAGE" -o "$TAR"; then
     fail "docker save failed"
@@ -125,7 +125,7 @@ fi
 ok "$TAR written ($(du -h "$TAR" | cut -f1))"
 
 # ------------------------------------------------- 3: clean-daemon simulation
-step 3 "docker rmi + docker load (the marker only ever sees the tar)"
+step 3 "docker rmi + docker load"
 docker rmi "$IMAGE" >/dev/null
 if ! docker load -i "$TAR" >/dev/null; then
     fail "the image could not be loaded back from $TAR"
@@ -191,7 +191,7 @@ fi
 ok "service is UP"
 
 # ------------------------------------------------- 7: marked POST (P3)
-step 7 "POST /dispatch/manifests (marked request P3)"
+step 7 "POST /dispatch/manifests"
 request "P3" 201 \
     '"state":"REGISTERED"' \
     '"rating":"RATED"' \
@@ -226,11 +226,11 @@ if [ "$KEEP" -eq 1 ]; then
 else
     docker rm -f "$CONTAINER" >/dev/null 2>&1 || true
     docker compose down >/dev/null 2>&1 || true
-    ok "container and environment removed (the marker discards them too)"
+    ok "container and environment removed"
 fi
 if [ "$WARNINGS" -gt 0 ]; then
-    echo "${YELLOW}${BOLD}RESULT: PASSED WITH ${WARNINGS} WARNING(S)${RESET} — read the WARN lines above before submitting."
+    echo "${YELLOW}${BOLD}RESULT: PASSED WITH ${WARNINGS} WARNING(S)${RESET} — read the WARN lines."
 else
-    echo "${GREEN}${BOLD}RESULT: PASSED${RESET} — $TAR reproduces the marker's run end to end; finish with the checklist in Appendix H."
+    echo "${GREEN}${BOLD}RESULT: PASSED${RESET} — $TAR"
 fi
 exit 0
