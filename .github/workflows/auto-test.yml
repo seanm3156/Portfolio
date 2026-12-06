@@ -25,5 +25,8 @@ jobs:
         distribution: 'temurin'
         cache: maven
 
-    - name: test
+    - name: Compile
       run: mvn clean install
+      
+    - name: Test
+      run: mvn test
